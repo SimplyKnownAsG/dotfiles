@@ -68,7 +68,6 @@ in
     ripgrep
 
     figlet # for presenting.vim
-    ion-cli
     jq
     toml-cli
     lolcat

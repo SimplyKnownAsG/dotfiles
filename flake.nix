@@ -17,12 +17,9 @@
       url = "github:nix-community/nixGL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ion-cli = {
-      url = "github:simplyknownasg/ion-cli";
-    };
   };
 
-  outputs = { nixpkgs, unstable, home-manager, nixgl, ion-cli, ... }@inputs:
+  outputs = { nixpkgs, unstable, home-manager, nixgl, ... }@inputs:
     let
       # enableOllama = true;  # Set to false for work
       lib = nixpkgs.lib;
@@ -38,18 +35,10 @@
               pkgs = import nixpkgs {
                 inherit system;
                 config.allowUnfree = true;
-                overlays = [
-                  (_: _:
-                    lib.optionalAttrs (builtins.hasAttr system ion-cli.packages && ion-cli.packages.${system} ? default) {
-                      ion-cli = ion-cli.packages.${system}.default;
-                    }
-                  )
-                ];
               };
               extraSpecialArgs = {
                 nixgl = if isDarwin then null else nixgl;
                 unstable = unstable;
-                ion-cli = ion-cli;
                 username = "g";
                 homeDirectory = "/home/g";
                 atHome = true;
