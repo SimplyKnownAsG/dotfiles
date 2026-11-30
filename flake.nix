@@ -25,6 +25,8 @@
       lib = nixpkgs.lib;
     in
     {
+      homeManagerModules.default = import ./.;
+
       homeConfigurations =
         let
           genConfig = system:
