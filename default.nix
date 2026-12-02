@@ -139,12 +139,9 @@ in
     # https://github.com/kovidgoyal/kitty/issues/268#issuecomment-419342337
     clear = ''printf '\033[2J\033[3J\033[1;1H' '';
     clip = if isDarwin then "pbcopy" else "xclip -sel clip";
-    could-you = "uv --project ~/Documents/could-you-ai-agent run could-you";
-    cy = "uv --project ~/Documents/could-you-ai-agent run cy";
     venv = "if [ ! -d .venv ]; then uv venv --seed ; fi ; source .venv/bin/activate";
   };
 
-  home.file.".config/could-you/git-tools.any-script.yaml".source = ./dot/config/could-you/git-tools.any-script.yaml;
   home.file.".config/nix/nix.conf".source = ./dot/config/nix/nix.conf;
   home.file.".config/npm/config".source = ./dot/config/npm/config;
   home.file.".config/nvim/after/ftplugin/fugitive.lua".source = ./dot/config/nvim/after/ftplugin/fugitive.lua;
@@ -220,7 +217,6 @@ in
         ".bash_profile"
         ".bashrc"
         ".claude"
-        ".could-you"
         ".env"
         ".gitconfig"
         ".gitmodules"
