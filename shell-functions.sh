@@ -1,14 +1,42 @@
 subdir-do() {
-    echo "=== ''${@} ==="
-    for d in */
-    do
-    (
-        cd $d
-        echo ">>> entering $d"
-        "${@}"
-        echo "<<< exiting $d"
-    )
+    local parallel=0
+    local max_jobs=0
+
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -p|--parallel) parallel=1; shift ;;
+            -j|--jobs) max_jobs=$2; shift 2 ;;
+            *) break ;;
+        esac
     done
+
+    echo "=== ${@} ==="
+    local pids=()
+
+    for d in */; do
+        if [[ $parallel -eq 1 ]]; then
+            if [[ $max_jobs -gt 0 ]]; then
+                while [[ $(jobs -rp | wc -l) -ge $max_jobs ]]; do
+                    wait -n 2>/dev/null || sleep 0.1
+                done
+            fi
+            (
+                echo ">>> entering $d"
+                cd "$d" && bash --norc --noprofile -O expand_aliases -c "$(alias); ${*}"
+                echo "<<< exiting $d"
+            ) &
+            pids+=($!)
+        else
+            (
+                cd "$d"
+                echo ">>> entering $d"
+                bash --norc --noprofile -O expand_aliases -c "$(alias); ${*}"
+                echo "<<< exiting $d"
+            )
+        fi
+    done
+
+    [[ $parallel -eq 1 ]] && wait "${pids[@]}"
 }
 
 timeit.sh() {
