@@ -22,7 +22,7 @@ subdir-do() {
             fi
             (
                 echo ">>> entering $d"
-                cd "$d" && bash --norc --noprofile -O expand_aliases -c "$(alias); ${*}"
+                cd "$d" && bash -i -c "${*}"
                 echo "<<< exiting $d"
             ) &
             pids+=($!)
@@ -30,7 +30,7 @@ subdir-do() {
             (
                 cd "$d"
                 echo ">>> entering $d"
-                bash --norc --noprofile -O expand_aliases -c "$(alias); ${*}"
+                bash -i -c "${*}"
                 echo "<<< exiting $d"
             )
         fi
