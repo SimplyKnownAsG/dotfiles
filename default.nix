@@ -13,6 +13,10 @@ let
     opencode = unstablePkgs.opencode;
     whisper-cpp = super.whisper-cpp.override { vulkanSupport = true; };
     # Add more packages from unstable as needed
+    epsonscan2 = super.epsonscan2.override {
+      withGui = true;
+      withNonFreePlugins = true; # Set to false if you don't need OCR or Wi-Fi scanning
+    };
   });
 
   shellFunctions = builtins.readFile ./shell-functions.sh;
@@ -104,6 +108,7 @@ in
     xclip
   ] ++ lib.optionals (inputs.atHome) [
     opencode
+    epsonscan2
   ];
 
   home.activation = {
